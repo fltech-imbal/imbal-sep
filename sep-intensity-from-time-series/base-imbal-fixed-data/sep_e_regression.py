@@ -49,9 +49,9 @@ def load_sep_ec(path_prefix):
         val_labels = val_data.pop("delta_log_Intensity")
         test_labels = test_data.pop("delta_log_Intensity")
     else:
-        training_labels = training_data.pop("Proton Intensity")
-        val_labels = val_data.pop("Proton Intensity")
-        test_labels = test_data.pop("Proton Intensity")
+        training_labels = training_data.pop("p16.4_max_intensity")
+        val_labels = val_data.pop("p16.4_max_intensity")
+        test_labels = test_data.pop("p16.4_max_intensity")
     training_data = training_data.to_numpy()
     val_data = val_data.to_numpy()
     test_data = test_data.to_numpy()
