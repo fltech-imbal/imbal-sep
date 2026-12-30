@@ -24,7 +24,7 @@ REPRESENTATION_LAYER_INDEX = -2
 EARLY_STOPPING_PATIENCE = 100
 EPOCHS = 10000 if VALIDATION_DATA else 200
 
-DATA_PATH = "cleaned-dtw-SEP-EC-data"
+DATA_PATH = "../data/preprocessed-folds"
 DATA_PREFIX = 'sep_e_log_normalized'
 OUTPUT_PATH = "results"
 OUTPUT_POSTFIX = '_5'
@@ -196,7 +196,7 @@ mae = np.mean(np.abs(predictions - y_test))
 common_mae = np.mean(np.abs(common_predictions - common_labels))
 rare_mae = np.mean(np.abs(rare_predictions - rare_labels))
 
-model.save(f"models/{DATA_PREFIX}_{FIT.name.lower()}_{'w' if VALIDATION_DATA or AE else ''}{'_validation' if VALIDATION_DATA else ''}{'_ae' if AE else ''}{'_third_last' if AE_THIRD_TO_LAST and AE else ''}{OUTPUT_POSTFIX}.keras")
+# model.save(f"models/{DATA_PREFIX}_{FIT.name.lower()}_{'w' if VALIDATION_DATA or AE else ''}{'_validation' if VALIDATION_DATA else ''}{'_ae' if AE else ''}{'_third_last' if AE_THIRD_TO_LAST and AE else ''}{OUTPUT_POSTFIX}.keras")
 
 if FIT != FitType.REGULAR and VALIDATION_DATA and WEIGHT_CANDIDATES:
     print([0.1*(i+1) for i in range(10)][model.best_weight_index])
@@ -209,5 +209,5 @@ imbal.regression.plot_true_vs_predictions(
     y_test,
     predictions,
     title=f'SEP-E - Common MAE: {common_mae:.4f}, Rare MAE: {rare_mae:.4f}, AORE: {(mae + rare_mae)/2:.4f}{f", Alpha: {[0.1*(i+1) for i in range(10)][model.best_weight_index]:.1f}" if WEIGHT_CANDIDATES else ""}',
-    save_figure=f"{OUTPUT_PATH}/{DATA_PREFIX}_{FIT.name.lower()}_{'w' if VALIDATION_DATA or AE else ''}{'_validation' if VALIDATION_DATA else ''}{'_ae' if AE else ''}{'_third_last' if AE_THIRD_TO_LAST and AE else ''}{OUTPUT_POSTFIX}.png"
+    # save_figure=f"{OUTPUT_PATH}/{DATA_PREFIX}_{FIT.name.lower()}_{'w' if VALIDATION_DATA or AE else ''}{'_validation' if VALIDATION_DATA else ''}{'_ae' if AE else ''}{'_third_last' if AE_THIRD_TO_LAST and AE else ''}{OUTPUT_POSTFIX}.png"
 )
